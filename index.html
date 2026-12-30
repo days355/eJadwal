@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d"><meta name="description" content="eJadwal — Ramadan habit planner">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>eJadwal — Ramadan Planner</title>
+<style>
+:root{--green:#14532d;--green2:#166534;--bg:#f4f7f2;--card:#fff;--ink:#17231b;--muted:#657267;--line:#dce6dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(135deg,#14532d,#21834b);color:#fff;padding:22px 16px 28px}
+.wrap{max-width:850px;margin:auto;padding:0 14px}h1{margin:0;font-size:30px}header p{margin:4px 0 0;color:#e2f3e7}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.btn,button{border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:#fff;font-weight:650;cursor:pointer}.light{background:#ffffff20;border:1px solid #ffffff66}
+main{padding:18px 0 50px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 3px 12px #183b1a08}
+h2{font-size:19px;margin:0 0 12px;color:var(--green)}.muted{color:var(--muted);font-size:14px}
+.progress{height:10px;background:#e5eee5;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:#22a05a;transition:width .2s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.habit{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:11px;background:#fcfefb}.habit input{width:19px;height:19px;accent-color:var(--green);margin-top:2px}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.controls input,.controls select,textarea,input[type=number]{border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff;color:var(--ink);font:inherit}
+.days{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}.day{padding:8px 2px;border:1px solid var(--line);border-radius:8px;text-align:center;background:#fff;font-size:13px;cursor:pointer}.day.active{background:var(--green);color:#fff;border-color:var(--green)}.day.done{border-color:#49a86a;background:#e7f6eb}
+textarea{width:100%;min-height:85px;resize:vertical}footer{text-align:center;color:var(--muted);font-size:13px;padding:8px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.days{grid-template-columns:repeat(6,1fr)}h1{font-size:26px}}
+</style></head>
+<body>
+<header><div class="wrap top"><div><h1>eJadwal <span style="font-size:17px">🌙</span></h1><p id="tagline">রমাদানের আমল ও আত্মজবাবদিহির সঙ্গী</p></div><button class="light" id="langBtn">English</button></div></header>
+<main class="wrap">
+<section class="card"><div class="top"><div><h2 id="monthTitle">রমাদান পরিকল্পনা</h2><div class="muted" id="dateLabel">দিন নির্বাচন করুন</div></div><div class="controls"><label class="muted" id="dayLabel" for="daySelect">দিন</label><select id="daySelect"></select></div></div><div style="margin-top:14px"><div class="top"><strong id="progressText">আজকের অগ্রগতি: ০%</strong><span class="muted" id="countText">০/০</span></div><div class="progress"><div class="bar" id="progressBar"></div></div></div></section>
+<section class="card"><h2 id="calendarTitle">৩০ দিনের অগ্রগতি</h2><div class="days" id="days"></div></section>
+<section class="card"><h2 id="habitsTitle">দৈনিক আমল</h2><div class="grid" id="habits"></div></section>
+<section class="card"><h2 id="quranTitle">কুরআন তিলাওয়াত</h2><div class="controls"><label id="pagesLabel" for="pages">আজকের পৃষ্ঠা</label><input id="pages" type="number" min="0" max="1000" value="0" style="width:100px"><span class="muted" id="pagesHint">আজ কত পৃষ্ঠা পড়েছেন</span></div></section>
+<section class="card"><h2 id="reflectionTitle">আজকের আত্মজবাবদিহি</h2><textarea id="reflection" placeholder="আজকের ভালো কাজ, ভুল ও আগামীকালের সংকল্প লিখুন..."></textarea></section>
+<section class="card"><h2 id="reportTitle">সারসংক্ষেপ</h2><p id="report" class="muted"></p><div class="controls"><button id="exportBtn">ডাটা Export</button><label class="btn" for="importFile" id="importLabel">ডাটা Import</label><input id="importFile" type="file" accept="application/json" hidden><button id="resetBtn" style="background:#8b2929">সব ডাটা মুছুন</button></div><p class="muted" id="privacyNote">আপনার তথ্য এই ব্রাউজারেই সংরক্ষিত থাকে। অন্য ডিভাইসে স্বয়ংক্রিয়ভাবে সিঙ্ক হয় না।</p></section>
+<footer>eJadwal · Learn, reflect, improve</footer></main>
+<script>
+const habits=[
+["fast","রোজা"],["fajr","ফজর সালাত"],["dhuhr","যোহর সালাত"],["asr","আসর সালাত"],["maghrib","মাগরিব সালাত"],["isha","ইশা সালাত"],["taraweeh","তারাবিহ"],["quran","কুরআন তিলাওয়াত"],["meaning","অনুবাদ/তাফসির ও তাদাব্বুর"],["adhkar","সকাল-সন্ধ্যার যিকর"],["dua","মাসনুন দোয়া"],["sunnah","সুন্নত ও নফল সালাত"],["charity","সদকা/গোপন দান"],["good","ভালো কাজ ও আত্মীয়তার সম্পর্ক"],["avoid","গুনাহ ও অনর্থক সময় থেকে বেঁচে থাকা"]
+];
+const en={tagline:"Your companion for Ramadan habits and reflection",monthTitle:"Ramadan Planner",dateLabel:"Choose a day",dayLabel:"Day",progress:"Today's progress",calendarTitle:"30-day progress",habitsTitle:"Daily habits",quranTitle:"Quran reading",pagesLabel:"Pages today",pagesHint:"How many pages did you read?",reflectionTitle:"Daily reflection",reflectionPlaceholder:"Write a good deed, something to improve, and tomorrow's intention...",reportTitle:"Summary",export:"Export data",import:"Import data",privacy:"Your data is stored in this browser only. It does not automatically sync to other devices.",done:"completed",reset:"Clear all data",confirm:"Delete all eJadwal data from this browser?",habits:{"fast":"Fasting","fajr":"Fajr prayer","dhuhr":"Dhuhr prayer","asr":"Asr prayer","maghrib":"Maghrib prayer","isha":"Isha prayer","taraweeh":"Taraweeh","quran":"Quran recitation","meaning":"Translation / Tafsir & reflection","adhkar":"Morning and evening adhkar","dua":"Masnun duas","sunnah":"Sunnah and voluntary prayers","charity":"Charity / secret giving","good":"Good deeds and family ties","avoid":"Avoiding sins and wasted time"}};
+let lang="bn",selected=1;const key="ejadwal-v1";let data=JSON.parse(localStorage.getItem(key)||"{}");
+const $=id=>document.getElementById(id);function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function dayData(d){return data[d]||(data[d]={checks:{},pages:0,reflection:""})}
+function label(h){return lang==="bn"?h[1]:en.habits[h[0]]}
+function render(){
+$("daySelect").value=selected;$("dateLabel").textContent=(lang==="bn"?"রমাদানের দিন ":"Ramadan day ")+selected;
+$("habits").innerHTML="";let d=dayData(selected);
+habits.forEach(h=>{let l=document.createElement("label");l.className="habit";let c=document.createElement("input");c.type="checkbox";c.checked=!!d.checks[h[0]];c.addEventListener("change",()=>{d.checks[h[0]]=c.checked;save()});let s=document.createElement("span");s.textContent=label(h);l.append(c,s);$("habits").append(l)});
+let n=habits.filter(h=>d.checks[h[0]]).length,p=Math.round(n/habits.length*100);$("progressText").textContent=(lang==="bn"?"আজকের অগ্রগতি: ":"Today's progress: ")+p+"%";$("countText").textContent=n+"/"+habits.length;$("progressBar").style.width=p+"%";
+$("pages").value=d.pages||0;$("reflection").value=d.reflection||"";
+$("days").innerHTML="";for(let i=1;i<=30;i++){let b=document.createElement("button");b.className="day"+(i===selected?" active":"");let x=data[i],done=x?habits.filter(h=>x.checks&&x.checks[h[0]]).length:0;if(done===habits.length)b.classList.add("done");b.textContent=i;b.onclick=()=>{selected=i;render()};$("days").append(b)}
+let total=0;for(let i=1;i<=30;i++)if(data[i])total+=habits.filter(h=>data[i].checks&&data[i].checks[h[0]]).length;$("report").textContent=(lang==="bn"?"মোট সম্পন্ন আমল: ":"Total completed habits: ")+total+" · "+(lang==="bn"?"সর্বোচ্চ ৪৫০":"out of 450");
+}
+$("daySelect").innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}">${lang==="bn"?"দিন ":"Day "}${i+1}</option>`).join("");$("daySelect").onchange=e=>{selected=+e.target.value;render()};
+$("pages").onchange=e=>{dayData(selected).pages=Math.max(0,+e.target.value||0);save()};$("reflection").onchange=e=>{dayData(selected).reflection=e.target.value;save()};
+function setLang(){let b=lang==="bn";$("tagline").textContent=b?"রমাদানের আমল ও আত্মজবাবদিহির সঙ্গী":en.tagline;$("monthTitle").textContent=b?"রমাদান পরিকল্পনা":en.monthTitle;$("dayLabel").textContent=b?"দিন":en.dayLabel;$("calendarTitle").textContent=b?"৩০ দিনের অগ্রগতি":en.calendarTitle;$("habitsTitle").textContent=b?"দৈনিক আমল":en.habitsTitle;$("quranTitle").textContent=b?"কুরআন তিলাওয়াত":en.quranTitle;$("pagesLabel").textContent=b?"আজকের পৃষ্ঠা":en.pagesLabel;$("pagesHint").textContent=b?"আজ কত পৃষ্ঠা পড়েছেন":en.pagesHint;$("reflectionTitle").textContent=b?"আজকের আত্মজবাবদিহি":en.reflectionTitle;$("reflection").placeholder=b?"আজকের ভালো কাজ, ভুল ও আগামীকালের সংকল্প লিখুন...":en.reflectionPlaceholder;$("reportTitle").textContent=b?"সারসংক্ষেপ":en.reportTitle;$("exportBtn").textContent=b?"ডাটা Export":en.export;$("importLabel").textContent=b?"ডাটা Import":en.import;$("resetBtn").textContent=b?"সব ডাটা মুছুন":en.reset;$("privacyNote").textContent=b?"আপনার তথ্য এই ব্রাউজারেই সংরক্ষিত থাকে। অন্য ডিভাইসে স্বয়ংক্রিয়ভাবে সিঙ্ক হয় না।":en.privacy;$("langBtn").textContent=b?"English":"বাংলা";$("daySelect").innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}">${b?"দিন ":"Day "}${i+1}</option>`).join("");render()}
+$("langBtn").onclick=()=>{lang=lang==="bn"?"en":"bn";setLang()};
+$("exportBtn").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.href=u;a.download="ejadwal-backup.json";a.click();URL.revokeObjectURL(u)};
+$("importFile").onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj||typeof obj!=="object")throw 0;data=obj;save()}catch{alert("Invalid backup file")}};
+$("resetBtn").onclick=()=>{if(confirm(lang==="bn"?"এই ব্রাউজার থেকে eJadwal-এর সব তথ্য মুছে ফেলবেন?":en.confirm)){data={};save()}};
+setLang();if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
