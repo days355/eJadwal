@@ -1,73 +1,84 @@
 <!doctype html>
-<html lang="bn"><head>
+<html lang="bn">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14532d"><meta name="description" content="eJadwal — 30-day Ramadan deeds tracker">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
-<title>eJadwal — 30 Day Deeds Tracker</title>
+<meta name="theme-color" content="#14532d"><meta name="description" content="eJadwal — personal deeds and muhasaba planner">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.png">
+<title>eJadwal — আমল ও মুহাসাবা</title>
 <style>
 :root{--g:#14532d;--bg:#f4f7f2;--line:#d7e1d7;--ink:#1b2a20;--muted:#647268}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-header{background:linear-gradient(120deg,#14532d,#23834c);color:white;padding:18px 14px}.wrap{max-width:1100px;margin:auto;padding:0 12px}
+header{background:linear-gradient(120deg,#14532d,#23834c);color:white;padding:15px 14px}.wrap{max-width:1100px;margin:auto;padding:0 12px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{margin:0;font-size:27px}header p{margin:3px 0;color:#e2f1e5;font-size:14px}
-button,input{font:inherit}button{border:0;border-radius:9px;padding:9px 13px;background:var(--g);color:white;font-weight:650}header button{background:#ffffff20;border:1px solid #ffffff70}
+button,input,select{font:inherit}button{border:0;border-radius:9px;padding:9px 13px;background:var(--g);color:white;font-weight:650;cursor:pointer}button:disabled{opacity:.5}
+header button{background:#ffffff20;border:1px solid #ffffff70}
 main{padding:16px 0 40px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:13px}
-h2{font-size:18px;color:var(--g);margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.month{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:150px}
+h2{font-size:18px;color:var(--g);margin:0 0 10px}.muted{color:var(--muted);font-size:13px}
+.field{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:white;max-width:100%}.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:white}
 table{border-collapse:separate;border-spacing:0;min-width:100%;width:max-content;font-size:12px}
-th,td{border-right:1px solid #e4e9e4;border-bottom:1px solid #e4e9e4;text-align:center;padding:4px 2px;min-width:25px;height:31px}
+th,td{border-right:1px solid #e4e9e4;border-bottom:1px solid #e4e9e4;text-align:center;padding:4px 2px;min-width:27px;height:31px}
 thead th{position:sticky;top:0;background:#edf5ee;color:var(--g);z-index:2}
 th:first-child,td:first-child{position:sticky;left:0;z-index:1;background:#fff;text-align:left;min-width:205px;max-width:205px;padding:5px 9px}
-thead th:first-child{z-index:3;background:#edf5ee}
-td:first-child{font-weight:550;font-size:13px;white-space:normal}
+thead th:first-child{z-index:3;background:#edf5ee}td:first-child{font-weight:550;font-size:13px;white-space:normal}
 .dot{display:inline-block;width:17px;height:17px;border:2px solid #65c6d3;border-radius:50%;background:transparent;padding:0;vertical-align:middle;cursor:pointer}
 .dot[aria-pressed=true]{background:#168a55;border-color:#168a55;box-shadow:inset 0 0 0 3px white}
 tbody tr:nth-child(3n) .dot{border-color:#e99bb7}tbody tr:nth-child(3n) .dot[aria-pressed=true]{background:#168a55;border-color:#168a55}
 .summary{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pill{background:#edf5ee;padding:7px 11px;border-radius:20px;font-size:13px}
-.note{font-size:13px;color:var(--muted);margin-top:9px}footer{text-align:center;color:var(--muted);font-size:12px;padding:8px}
+.note{font-size:13px;color:var(--muted);margin-top:9px}.sharebox{display:none;margin-top:12px}.sharebox input{width:100%;margin:5px 0}.warn{background:#fff8e7;border:1px solid #f0d99b;border-radius:9px;padding:10px;font-size:13px;color:#614b16}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px}
 @media(max-width:600px){h1{font-size:24px}th,td{min-width:27px}.dot{width:18px;height:18px}th:first-child,td:first-child{min-width:175px;max-width:175px}}
-</style></head><body>
-<header><div class="wrap top"><div><h1>eJadwal 🌙</h1><p id="subtitle">রমাদানের আমল ট্র্যাকার · প্রতিদিনের আত্মজবাবদিহি</p></div><button id="lang">English</button></div></header>
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div><h1>eJadwal</h1><p id="subtitle">আমল ট্র্যাকার · প্রতিদিনের আত্মজবাবদিহি</p></div><button id="lang">English</button></div></header>
 <main class="wrap">
-<section class="card"><div class="top"><div><h2 id="title">আমি কীভাবে ভালো মুসলিম হব?</h2><div class="muted" id="hint">প্রতিদিনের আমল সম্পন্ন হলে সংশ্লিষ্ট ঘরে চাপ দিন।</div></div><label><span id="monthlabel">মাস</span> <input class="month" id="month" placeholder="রমাদান ১৪৪৮ হি."></label></div></section>
-<section class="card"><div class="summary"><span class="pill" id="done">সম্পন্ন: ০</span><span class="pill" id="percent">অগ্রগতি: ০%</span><span class="pill" id="total">মোট ঘর: ৮৪০</span><button id="clear" style="background:#8b2929">সব চিহ্ন মুছুন</button></div><p class="note" id="tip">মোবাইলে টেবিলটি ডানে-বামে স্ক্রল করুন। তথ্য এই ব্রাউজারেই সংরক্ষিত হবে।</p></section>
-<section class="card"><h2 id="tabletitle">দৈনিক আমলের তালিকা</h2><div class="tablewrap"><table id="tracker"></table></div></section>
+<section class="card" id="controlsCard">
+<div class="top"><div><h2 id="title">আমি কীভাবে ভালো মুসলিম হব?</h2><div class="muted" id="hint">প্রতিদিনের আমল সম্পন্ন হলে সংশ্লিষ্ট ঘরে চাপ দিন।</div></div>
+<div class="controls"><label><span id="calendarLabel">ক্যালেন্ডার</span><select class="field" id="calendar"><option value="hijri">হিজরি / هجري</option><option value="gregorian">English / Gregorian</option></select></label>
+<label><span id="yearLabel">বছর</span> <input class="field" id="year" type="number" min="1" max="9999" value="1448" style="width:100px"></label>
+<label><span id="monthLabel">মাস</span> <select class="field" id="month"></select></label>
+<label><span id="daysLabel">দিন</span> <select class="field" id="days"></select></label></div></div>
+<p class="note" id="calendarNote">হিজরি তারিখ গণনাভিত্তিক; স্থানীয় চাঁদ দেখার সঙ্গে এক দিনের পার্থক্য হতে পারে। প্রয়োজনে মাসের দিন ২৯/৩০ নির্ধারণ করুন।</p>
+</section>
+<section class="card"><div class="summary"><span class="pill" id="done">সম্পন্ন: ০</span><span class="pill" id="percent">অগ্রগতি: ০%</span><span class="pill" id="total">মোট ঘর: ০</span><button id="clear" style="background:#8b2929">এই মাসের চিহ্ন মুছুন</button></div><p class="note" id="tip">মোবাইলে টেবিলটি ডানে-বামে স্ক্রল করুন। তথ্য এই ব্রাউজারেই সংরক্ষিত হবে।</p></section>
+<section class="card" id="shareCard"><h2 id="shareTitle">মুহাসাবার জন্য শেয়ার করুন</h2><p class="muted" id="shareHint">শেয়ার লিংক তৈরি করলে অন্য ব্যক্তি এই মাসের আমলের হিসাব শুধু দেখতে পারবেন।</p><button id="makeShare">Share Link / Code তৈরি করুন</button><div class="sharebox" id="shareBox"><label id="linkLabel">Share Link</label><input class="field" id="shareLink" readonly><div class="controls"><button id="copyLink">লিংক কপি</button><button id="copyCode">Share Code কপি</button></div><p class="note" id="shareCodeText"></p></div><div class="controls" style="margin-top:12px"><input class="field" id="enterCode" placeholder="Share Code এখানে পেস্ট করুন" style="flex:1;min-width:180px"><button id="openCode">Share Code খুলুন</button></div><div class="warn" id="shareWarning">সতর্কতা: এই লিংক যার কাছে থাকবে, সে শেয়ার করা মাসের হিসাব দেখতে পারবে। এটি স্থির snapshot; পরে পরিবর্তিত হিসাব দেখাতে নতুন লিংক তৈরি করুন। পুরোনো লিংক আলাদাভাবে প্রত্যাহার করা যাবে না।</div></section>
+<section class="card" id="sharedCard" style="display:none"><h2 id="sharedTitle">শেয়ার করা মুহাসাবা</h2><p class="muted" id="sharedInfo"></p><div class="warn" id="readOnlyNotice">এটি শুধু দেখার জন্য। এখানে কোনো আমল পরিবর্তন করা যাবে না।</div></section>
+<section class="card"><h2 id="tableTitle">দৈনিক আমলের তালিকা</h2><div class="tablewrap"><table id="tracker"></table></div></section>
 <footer>eJadwal · Learn • Engage • Empower</footer></main>
 <script>
 const items=[
-["adhan","আজানের উত্তর ও দোয়া","Responding to adhan and dua"],
-["miswak","মিসওয়াক","Miswak"],
-["wudu","সুন্নত মোতাবেক অজু","Wudu according to Sunnah"],
-["tahiyyah","তাহিয়্যাতুল মসজিদ","Tahiyyatul Masjid"],
-["quran","কুরআন তিলাওয়াত","Quran recitation"],
-["tafseer","তর্জমা/তাফসির/তাদাব্বুর","Translation / Tafsir / Tadabbur"],
-["fajr","তাকবীরে উলার সঙ্গে ফজর","Fajr with the opening takbir"],
-["zuhr","তাকবীরে উলার সঙ্গে যোহর","Zuhr with the opening takbir"],
-["asr","তাকবীরে উলার সঙ্গে আসর","Asr with the opening takbir"],
-["maghrib","তাকবীরে উলার সঙ্গে মাগরিব","Maghrib with the opening takbir"],
-["isha","তাকবীরে উলার সঙ্গে ইশা","Isha with the opening takbir"],
-["sunnah","নামাযের আগে-পরে সুন্নত নামায","Sunnah prayers before and after salah"],
-["adhkarAfter","ফরয নামায পরবর্তী আযকার","Adhkar after obligatory prayers"],
-["morningEvening","সকাল-সন্ধ্যার আযকার","Morning and evening adhkar"],
-["tenAdhkar","সহজ দশ আযকার","Ten easy adhkar"],
-["duas","বিভিন্ন কালের মাসনুন দোয়া","Masnun duas for different occasions"],
-["sajdahMulk","রাতে সূরা সাজদা ও সূরা মুলক তিলাওয়াত","Surah Sajdah and Al-Mulk at night"],
-["qiyam","কিয়ামুল লাইল","Qiyam al-Layl"],
-["duha","সালাতুদ দুহা","Salat ad-Duha"],
-["handsDua","হাত তুলে দোয়া","Dua with raised hands"],
-["talim","বাসায় তালিম","Talim at home"],
-["social","ফেসবুক-ইউটিউব পরিহার","Avoiding Facebook and YouTube"],
-["waste","সময় অপচয় পরিহার","Avoiding wasted time"],
-["walk","সকাল-বিকাল হাঁটাহাঁটি","Morning and evening walk"],
-["charity","গোপন দান","Secret charity"],
-["monday","সোমবারের রোজা","Monday fasting"],
-["thursday","বৃহস্পতিবারের রোজা","Thursday fasting"],
-["dawah","আমর বিল মারুফ ও নাহি আনিল মুনকারের দাওয়াত","Enjoining good and forbidding evil"]
+["adhan","আজানের উত্তর ও দোয়া","Responding to adhan and dua"],["miswak","মিসওয়াক","Miswak"],["wudu","সুন্নত মোতাবেক অজু","Wudu according to Sunnah"],["tahiyyah","তাহিয়্যাতুল মসজিদ","Tahiyyatul Masjid"],["quran","কুরআন তিলাওয়াত","Quran recitation"],["tafseer","তর্জমা/তাফসির/তাদাব্বুর","Translation / Tafsir / Tadabbur"],["fajr","তাকবীরে উলার সঙ্গে ফজর","Fajr with the opening takbir"],["zuhr","তাকবীরে উলার সঙ্গে যোহর","Zuhr with the opening takbir"],["asr","তাকবীরে উলার সঙ্গে আসর","Asr with the opening takbir"],["maghrib","তাকবীরে উলার সঙ্গে মাগরিব","Maghrib with the opening takbir"],["isha","তাকবীরে উলার সঙ্গে ইশা","Isha with the opening takbir"],["sunnah","নামাযের আগে-পরে সুন্নত নামায","Sunnah prayers before and after salah"],["adhkarAfter","ফরয নামায পরবর্তী আযকার","Adhkar after obligatory prayers"],["morningEvening","সকাল-সন্ধ্যার আযকার","Morning and evening adhkar"],["tenAdhkar","সহজ দশ আযকার","Ten easy adhkar"],["duas","বিভিন্ন কাজের মাসনুন দোয়া","Masnun duas for different occasions"],["sajdahMulk","রাতে সূরা সাজদা ও সূরা মুলক তিলাওয়াত","Surah Sajdah and Al-Mulk at night"],["qiyam","কিয়ামুল লাইল","Qiyam al-Layl"],["duha","সালাতুদ দুহা","Salat ad-Duha"],["handsDua","হাত তুলে দোয়া","Dua with raised hands"],["talim","বাসায় তালিম","Talim at home"],["social","ফেসবুক-ইউটিউব পরিহার","Avoiding Facebook and YouTube"],["waste","সময় অপচয় পরিহার","Avoiding wasted time"],["walk","সকাল-বিকাল হাঁটাহাঁটি","Morning and evening walk"],["charity","গোপন দান","Secret charity"],["monday","সোমবারের রোজা","Monday fasting"],["thursday","বৃহস্পতিবারের রোজা","Thursday fasting"],["dawah","আমর বিল মারুফ ও নাহি আনিল মুনকারের দাওয়াত","Enjoining good and forbidding evil"]
 ];
-let lang="bn",month="",state=JSON.parse(localStorage.getItem("ejadwal-grid-v2")||"{}");
-const $=x=>document.getElementById(x);function persist(){localStorage.setItem("ejadwal-grid-v2",JSON.stringify(state))}
-function render(){let t=$("tracker"),done=0;t.innerHTML="<thead><tr><th>"+(lang==="bn"?"তারিখ / আমল":"Date / Deed")+"</th>"+Array.from({length:30},(_,i)=>`<th>${i+1}</th>`).join("")+"</tr></thead><tbody>";
-items.forEach(([id,bn,en])=>{let tr=document.createElement("tr"),th=document.createElement("td");th.textContent=lang==="bn"?bn:en;tr.append(th);for(let d=1;d<=30;d++){let td=document.createElement("td"),b=document.createElement("button");b.className="dot";b.type="button";let k=id+"-"+d;b.setAttribute("aria-pressed",!!state[k]);b.setAttribute("aria-label",(lang==="bn"?bn:en)+" — "+d);if(state[k])done++;b.onclick=()=>{state[k]=!state[k];persist();render()};td.append(b);tr.append(td)}t.querySelector("tbody")?.append(tr);if(!t.querySelector("tbody")){let body=document.createElement("tbody");body.append(tr);t.append(body)}});let total=items.length*30;$("done").textContent=(lang==="bn"?"সম্পন্ন: ":"Completed: ")+done;$("percent").textContent=(lang==="bn"?"অগ্রগতি: ":"Progress: ")+Math.round(done/total*100)+"%";$("total").textContent=(lang==="bn"?"মোট ঘর: ":"Total cells: ")+total}
-function setLang(){let b=lang==="bn";$("subtitle").textContent=b?"রমাদানের আমল ট্র্যাকার · প্রতিদিনের আত্মজবাবদিহি":"Ramadan deeds tracker · daily self-accountability";$("title").textContent=b?"আমি কীভাবে ভালো মুসলিম হব?":"How can I become a better Muslim?";$("hint").textContent=b?"প্রতিদিনের আমল সম্পন্ন হলে সংশ্লিষ্ট ঘরে চাপ দিন।":"Tap a circle when you complete the deed for that day.";$("monthlabel").textContent=b?"মাস":"Month";$("tabletitle").textContent=b?"দৈনিক আমলের তালিকা":"Daily deeds tracker";$("tip").textContent=b?"মোবাইলে টেবিলটি ডানে-বামে স্ক্রল করুন। তথ্য এই ব্রাউজারেই সংরক্ষিত হবে।":"On mobile, scroll the table horizontally. Your data is stored in this browser."; $("clear").textContent=b?"সব চিহ্ন মুছুন":"Clear all marks";$("lang").textContent=b?"English":"বাংলা";render()}
-$("lang").onclick=()=>{lang=lang==="bn"?"en":"bn";setLang()};$("month").value=state.month||"";$("month").oninput=e=>{state.month=e.target.value;persist()};$("clear").onclick=()=>{if(confirm(lang==="bn"?"সব দিনের সব চিহ্ন মুছে ফেলবেন?":"Clear all marks for all days?")){state={month:$("month").value};persist();render()}};setLang();
+const hijriMonths=["مُحَرَّم","صَفَر","رَبِيع الأَوَّل","رَبِيع الآخِر","جُمَادَى الأُولَى","جُمَادَى الآخِرَة","رَجَب","شَعْبَان","رَمَضَان","شَوَّال","ذُو القَعْدَة","ذُو الحِجَّة"];
+const gregMonths=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const bnMonths=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+let lang="bn",state=JSON.parse(localStorage.getItem("ejadwal-grid-v2")||"{}"),readOnly=false,sharedData=null;
+const $=x=>document.getElementById(x);
+const leap=y=>[2,5,7,10,13,16,18,21,24,26,29].includes(y%30||30);
+function hijriDays(y,m){return m===12?(leap(y)?30:29):(m%2?30:29)}
+function gregDays(y,m){return new Date(y,m,0).getDate()}
+function key(){return $("calendar").value+"-"+$("year").value+"-"+$("month").value}
+function getMonthState(){return state.months?.[key()]||{}}
+function saveMonth(obj){state.months=state.months||{};state.months[key()]=obj;localStorage.setItem("ejadwal-grid-v2",JSON.stringify(state))}
+function dayCount(){return Number($("days").value)}
+function fillMonths(){let cal=$("calendar").value,sel=$("month");sel.innerHTML="";(cal==="hijri"?hijriMonths:(lang==="bn"?bnMonths:gregMonths)).forEach((m,i)=>{let o=document.createElement("option");o.value=i+1;o.textContent=m;sel.append(o)});sel.value=cal==="hijri"?"9":String(new Date().getMonth()+1)}
+function fillDays(keep=true){let cal=$("calendar").value,y=Number($("year").value),m=Number($("month").value),auto=cal==="hijri"?hijriDays(y,m):gregDays(y,m),old=Number(state.monthLengths?.[cal+"-"+y+"-"+m]||$("days").value);$("days").innerHTML="";let vals=cal==="hijri"?[29,30]:[28,29,30,31];vals.forEach(n=>{let o=document.createElement("option");o.value=n;o.textContent=n;$("days").append(o)});$("days").value=keep&&vals.includes(old)?old:auto;if(cal==="gregorian")$("days").value=auto}
+function setupInitial(){let d=new Date();$("calendar").value="hijri";$("year").value="1448";fillMonths();$("month").value="9";fillDays(false)}
+function render(){let t=$("tracker"),data=readOnly?sharedData.data:getMonthState(),days=readOnly?sharedData.days:dayCount(),done=0;t.innerHTML="<thead><tr><th>"+(lang==="bn"?"তারিখ / আমল":"Date / Deed")+"</th>"+Array.from({length:days},(_,i)=>`<th>${$("calendar").value==="hijri"?["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"].length?String(i+1).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]):i+1:i+1}</th>`).join("")+"</tr></thead><tbody>";
+items.forEach(([id,bn,en])=>{let tr=document.createElement("tr"),th=document.createElement("td");th.textContent=lang==="bn"?bn:en;tr.append(th);for(let d=1;d<=days;d++){let td=document.createElement("td"),b=document.createElement("button");b.className="dot";b.type="button";let k=id+"-"+d;b.setAttribute("aria-pressed",!!data[k]);b.disabled=readOnly;if(data[k])done++;b.onclick=()=>{let n={...getMonthState()};n[k]=!n[k];saveMonth(n);render()};td.append(b);tr.append(td)}t.querySelector("tbody")?.append(tr);if(!t.querySelector("tbody")){let body=document.createElement("tbody");body.append(tr);t.append(body)}});let total=items.length*days;$("done").textContent=(lang==="bn"?"সম্পন্ন: ":"Completed: ")+done;$("percent").textContent=(lang==="bn"?"অগ্রগতি: ":"Progress: ")+Math.round(done/total*100)+"%";$("total").textContent=(lang==="bn"?"মোট ঘর: ":"Total cells: ")+total}
+function updateText(){let b=lang==="bn";$("subtitle").textContent=b?"আমল ট্র্যাকার · প্রতিদিনের আত্মজবাবদিহি":"Deeds tracker · daily self-accountability";$("title").textContent=b?"আমি কীভাবে ভালো মুসলিম হব?":"How can I become a better Muslim?";$("hint").textContent=b?"প্রতিদিনের আমল সম্পন্ন হলে সংশ্লিষ্ট ঘরে চাপ দিন।":"Tap a circle when you complete the deed for that day.";$("calendarLabel").textContent=b?"ক্যালেন্ডার":"Calendar";$("yearLabel").textContent=b?"বছর":"Year";$("monthLabel").textContent=b?"মাস":"Month";$("daysLabel").textContent=b?"দিন":"Days";$("tableTitle").textContent=b?"দৈনিক আমলের তালিকা":"Daily deeds tracker";$("tip").textContent=b?"মোবাইলে টেবিলটি ডানে-বামে স্ক্রল করুন। তথ্য এই ব্রাউজারেই সংরক্ষিত হবে।":"On mobile, scroll the table horizontally. Your data is stored in this browser.";$("clear").textContent=b?"এই মাসের চিহ্ন মুছুন":"Clear this month";$("lang").textContent=b?"English":"বাংলা";$("shareTitle").textContent=b?"মুহাসাবার জন্য শেয়ার করুন":"Share for Muhasaba";$("shareHint").textContent=b?"শেয়ার লিংক তৈরি করলে অন্য ব্যক্তি এই মাসের আমলের হিসাব শুধু দেখতে পারবেন।":"Create a link so another person can view this month's deeds."; $("calendarNote").textContent=b?"হিজরি তারিখ গণনাভিত্তিক; স্থানীয় চাঁদ দেখার সঙ্গে এক দিনের পার্থক্য হতে পারে। প্রয়োজনে মাসের দিন ২৯/৩০ নির্ধারণ করুন।":"Hijri dates use a calculated calendar and may differ from local moon sighting by one day. You can adjust the month to 29 or 30 days."; $("makeShare").textContent=b?"Share Link / Code তৈরি করুন":"Create Share Link / Code";$("copyLink").textContent=b?"লিংক কপি":"Copy link";$("copyCode").textContent=b?"Share Code কপি":"Copy Share Code";$("enterCode").placeholder=b?"Share Code এখানে পেস্ট করুন":"Paste Share Code here";$("openCode").textContent=b?"Share Code খুলুন":"Open Share Code";$("linkLabel").textContent=b?"শেয়ার লিংক":"Share Link";$("shareWarning").textContent=b?"সতর্কতা: এই লিংক যার কাছে থাকবে, সে শেয়ার করা মাসের হিসাব দেখতে পারবে। এটি স্থির snapshot; পরে পরিবর্তিত হিসাব দেখাতে নতুন লিংক তৈরি করুন। পুরোনো লিংক আলাদাভাবে প্রত্যাহার করা যাবে না।":"Anyone with this link can view the shared month. It is a snapshot; create a new link to share updated data. Existing links cannot be revoked.";if(!readOnly)render()}
+function encode(obj){let bytes=new TextEncoder().encode(JSON.stringify(obj));let bin=Array.from(bytes,x=>String.fromCharCode(x)).join("");return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function decode(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";let bin=atob(s),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
+function makeShare(){let payload={v:1,calendar:$("calendar").value,year:Number($("year").value),month:Number($("month").value),days:dayCount(),data:getMonthState()};let code=encode(payload),url=location.href.split("#")[0]+"#share="+code;$("shareBox").style.display="block";$("shareLink").value=url;$("shareCodeText").textContent="Share Code: "+code;window.lastShareCode=code}
+function copy(t){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t);else{let x=document.createElement("textarea");x.value=t;document.body.append(x);x.select();document.execCommand("copy");x.remove()}}
+function loadShare(){let h=location.hash;if(!h.startsWith("#share="))return false;try{sharedData=decode(h.slice(7));if(!sharedData||sharedData.v!==1||!sharedData.data)return false;$("calendar").value=sharedData.calendar;$("year").value=sharedData.year;fillMonths();$("month").value=String(sharedData.month);$("days").value=sharedData.days;readOnly=true;$("sharedCard").style.display="block";$("controlsCard").style.display="none";$("shareCard").style.display="none";$("sharedInfo").textContent=(sharedData.calendar==="hijri"?hijriMonths[sharedData.month-1]+" "+sharedData.year+" هـ":gregMonths[sharedData.month-1]+" "+sharedData.year)+" · "+sharedData.days+" days";$("sharedTitle").textContent=lang==="bn"?"শেয়ার করা মুহাসাবা":"Shared Muhasaba";render();return true}catch(e){alert("Invalid Share Code");return false}}
+$("lang").onclick=()=>{lang=lang==="bn"?"en":"bn";updateText();if(!readOnly){let m=$("month").value;fillMonths();$("month").value=m;render()}};
+$("calendar").onchange=()=>{let y=Number($("year").value);if($("calendar").value==="gregorian"&&y<1)$("year").value=new Date().getFullYear();if($("calendar").value==="hijri"&&y<1)$("year").value=1448;fillMonths();fillDays(false);render()};
+$("year").onchange=()=>{fillDays(false);render()};$("month").onchange=()=>{fillDays(false);render()};$("days").onchange=()=>{state.monthLengths=state.monthLengths||{};state.monthLengths[key()]=dayCount();localStorage.setItem("ejadwal-grid-v2",JSON.stringify(state));render()};
+$("clear").onclick=()=>{if(confirm(lang==="bn"?"এই মাসের সব চিহ্ন মুছে ফেলবেন?":"Clear all marks for this month?")){saveMonth({});render()}};
+$("makeShare").onclick=makeShare;$("openCode").onclick=()=>{let c=$("enterCode").value.trim();if(c){location.hash="share="+c;location.reload()}};$("copyLink").onclick=()=>$("shareLink").value&&copy($("shareLink").value);$("copyCode").onclick=()=>window.lastShareCode&&copy(window.lastShareCode);
+setupInitial();if(!state.months){let legacy={};Object.keys(state).forEach(k=>{if(/^[a-zA-Z]+-\\d+$/.test(k))legacy[k]=state[k]});if(Object.keys(legacy).length){state.months={"hijri-1448-9":legacy};localStorage.setItem("ejadwal-grid-v2",JSON.stringify(state));}}updateText();if(!loadShare())render();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script></body></html>
+</script>
+</body></html>
